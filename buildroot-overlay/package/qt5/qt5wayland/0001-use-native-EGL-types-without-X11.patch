@@ -1,0 +1,24 @@
+Use the same egl_x11 feature check as QtBase eglconvenience when
+building the compositor plugins that include its private EGL headers.
+Without this, the private header enables USE_X11 in Wayland-only builds.
+
+--- a/src/hardwareintegration/compositor/wayland-egl/wayland-egl.pri
++++ b/src/hardwareintegration/compositor/wayland-egl/wayland-egl.pri
+@@ -3,6 +3,7 @@
+ QMAKE_USE_PRIVATE += egl wayland-server wayland-egl
+
+ QT += egl_support-private
++!qtConfig(egl_x11): DEFINES += QT_EGL_NO_X11
+
+ SOURCES += \
+     $$PWD/waylandeglclientbufferintegration.cpp
+--- a/src/hardwareintegration/compositor/wayland-eglstream-controller/wayland-eglstream-controller.pri
++++ b/src/hardwareintegration/compositor/wayland-eglstream-controller/wayland-eglstream-controller.pri
+@@ -6,6 +6,7 @@
+ WAYLANDSERVERSOURCES += $$PWD/../../../3rdparty/protocol/wl-eglstream-controller.xml
+
+ QT += egl_support-private
++!qtConfig(egl_x11): DEFINES += QT_EGL_NO_X11
+
+ SOURCES += \
+     $$PWD/waylandeglstreamintegration.cpp \
