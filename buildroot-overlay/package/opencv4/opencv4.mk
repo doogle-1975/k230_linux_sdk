@@ -462,7 +462,8 @@ define OPENCV4_BUILD_DEB
 	$(call COPYFILE ,$(TARGET_DIR)/usr/lib/libopencv_imgcodecs.so.410,$(@D)/deb/usr/lib/riscv64-linux-gnu/)
 	$(call COPYFILE ,$(TARGET_DIR)/usr/lib/libopencv_imgproc.so.410,$(@D)/deb/usr/lib/riscv64-linux-gnu/)
 	$(call COPYFILE ,$(TARGET_DIR)/usr/lib/libopencv_core.so.410,$(@D)/deb/usr/lib/riscv64-linux-gnu/)
-	$(call COPYFILE ,$(TARGET_DIR)/usr/lib/libjpeg.so.9 ,$(@D)/deb/usr/lib/riscv64-linux-gnu/)
+	mkdir -p $(@D)/deb/usr/lib/riscv64-linux-gnu
+	$(if $(BR2_PACKAGE_JPEG),cp -a $(TARGET_DIR)/usr/lib/libjpeg.so.* $(@D)/deb/usr/lib/riscv64-linux-gnu/)
 	dpkg -b  $(@D)/deb  $(BINARIES_DIR)/deb/$(call LOWERCASE, k230-$(PKG)).deb
 endef
 

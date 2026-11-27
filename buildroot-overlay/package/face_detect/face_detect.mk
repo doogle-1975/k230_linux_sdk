@@ -13,7 +13,8 @@ define FACE_DETECT_BUILD_DEB
 
 	# 拷贝应用
 	$(call COPYFILE,$(TARGET_DIR)/root/app/face_detect,$(@D)/deb/root/app/)
-	$(call COPYFILE ,$(TARGET_DIR)/usr/lib/libjpeg.so.9 ,$(@D)/deb/usr/lib/riscv64-linux-gnu/)
+	mkdir -p $(@D)/deb/usr/lib/riscv64-linux-gnu
+	$(if $(BR2_PACKAGE_JPEG),cp -a $(TARGET_DIR)/usr/lib/libjpeg.so.* $(@D)/deb/usr/lib/riscv64-linux-gnu/)
 
 	# 写 control 文件
 	echo "Package: k230-face-detect"        >  $(@D)/deb/DEBIAN/control

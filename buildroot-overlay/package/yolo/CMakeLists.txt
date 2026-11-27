@@ -60,7 +60,7 @@ target_link_libraries(${bin}
     opencv_imgproc
     opencv_core
     sharpyuv
-    libjpeg.so.9
+    jpeg
     webp
     png
     z
