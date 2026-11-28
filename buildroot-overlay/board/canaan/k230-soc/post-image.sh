@@ -22,7 +22,9 @@ gz_file_add_ver()
 	local nncase_ver="2.9.0";
 	local commit_id="xx";
 
-	local sdk_ver_file="${K230_SDK_ROOT}/buildroot-overlay/board/canaan/k230-soc/rootfs_overlay/etc/version/release_version"
+	local sdk_ver_file="${TARGET_DIR}/etc/version/release_version"
+	# Only vendor images with release metadata get a versioned alias.
+	[ -r "${sdk_ver_file}" ] || return 0
 	local nncase_ver_file="${K230_SDK_ROOT}/output/${CONF}/build/libnncase/nncase/include/nncase/version.h"
 
 
