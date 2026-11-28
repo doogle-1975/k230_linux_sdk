@@ -1,0 +1,19 @@
+config BR2_PACKAGE_LANE_DET
+	bool "lane detection"
+	depends on BR2_PACKAGE_OPENCV4_LIB_IMGPROC
+	depends on BR2_PACKAGE_VVCAM
+	help
+	  Detect lane lines with OpenCV and draw them over the live
+	  K230 camera preview through V4L2 and DRM.
+
+if BR2_PACKAGE_LANE_DET
+
+config BR2_PACKAGE_LANE_DET_QT
+	bool "Qt camera and video-file viewer"
+	depends on BR2_PACKAGE_OPENCV4_LIB_VIDEOIO
+	depends on BR2_PACKAGE_QT5BASE_WIDGETS
+	help
+	  Also build the Qt Widgets application for live camera
+	  preview and video-file playback with lane detection.
+
+endif
