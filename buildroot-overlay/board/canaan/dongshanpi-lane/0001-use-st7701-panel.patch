@@ -1,0 +1,11 @@
+Select the panel fitted to the DongshanPi lane detection setup.
+
+--- a/arch/riscv/boot/dts/canaan/k230-canmv-dongshanpi.dts
++++ b/arch/riscv/boot/dts/canaan/k230-canmv-dongshanpi.dts
+@@ -5,5 +5,5 @@
+
+ #include "k230.dtsi"
+-#include "display-ili9806-480x800.dtsi"
++#include "display-st7701-480x800.dtsi"
+
+ / {

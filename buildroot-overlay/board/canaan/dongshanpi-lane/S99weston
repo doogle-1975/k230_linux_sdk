@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+. /etc/profile.d/qt-lane.sh
+pidfile=/run/weston.pid
+case "$1" in
+    start)
+        mkdir -p "$XDG_RUNTIME_DIR"
+        chmod 0700 "$XDG_RUNTIME_DIR"
+        start-stop-daemon -S -b -m -p "$pidfile" -x /usr/bin/weston -- \
+            --renderer=pixman --socket="$WAYLAND_DISPLAY" \
+            --config=/etc/xdg/weston/weston.ini --log=/var/log/weston.log
+        ;;
+    stop)
+        start-stop-daemon -K -p "$pidfile" -x /usr/bin/weston
+        ;;
+    *) exit 1 ;;
+esac

@@ -1,0 +1,37 @@
+Enable both directions and the pull-ups on the DongshanPi DSI touch bus.
+The bootloader leaves the clock pad output disabled, causing I2C arbitration loss.
+
+--- a/arch/riscv/boot/dts/canaan/k230-canmv-dongshanpi.dts
++++ b/arch/riscv/boot/dts/canaan/k230-canmv-dongshanpi.dts
+@@ -108,6 +108,8 @@
+ 	reset-gpios = <&gpio0_ports 21 GPIO_ACTIVE_HIGH>;
+ };
+ &i2c3 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&touch_scl_pins &touch_sda_pins>;
+ 	status = "okay";
+ 	touchscreen@38 {
+ 		compatible = "edt,edt-ft5306";
+@@ -145,6 +147,22 @@
+ };
+ 
+ &iomux {
++	touch_scl_pins: touch-scl-pins {
++		pins = K230_IO36;
++		function = K230_IO36_I2C3_SCL;
++		input-enable;
++		output-enable;
++		bias-pull-up;
++	};
++
++	touch_sda_pins: touch-sda-pins {
++		pins = K230_IO37;
++		function = K230_IO37_I2C3_SDA;
++		input-enable;
++		output-enable;
++		bias-pull-up;
++	};
++
+ 	cam2_mclk_pins: cam2_mclk_pins {
+ 		pins = K230_IO13;
+ 		function = K230_IO13_M_CLK1;

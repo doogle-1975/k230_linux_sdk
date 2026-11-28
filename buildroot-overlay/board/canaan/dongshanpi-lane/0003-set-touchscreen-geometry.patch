@@ -1,0 +1,15 @@
+Describe the touch surface in native DSI panel coordinates. Weston applies
+the output rotation to both the display and touch input.
+
+--- a/arch/riscv/boot/dts/canaan/k230-canmv-dongshanpi.dts
++++ b/arch/riscv/boot/dts/canaan/k230-canmv-dongshanpi.dts
+@@ -114,6 +114,9 @@
+ 	touchscreen@38 {
+ 		compatible = "edt,edt-ft5306";
+ 		reg = <0x38>;
++		touchscreen-size-x = <480>;
++		touchscreen-size-y = <800>;
++		touchscreen-inverted-x;
+ 		reset-gpios = <&gpio0_ports 24 GPIO_ACTIVE_LOW>;
+ 		interrupt-parent = <&gpio0_ports>;
+ 		interrupts = <23 IRQ_TYPE_EDGE_FALLING>;
